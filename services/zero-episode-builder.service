@@ -1,0 +1,13 @@
+[Unit]
+Description=Zero Episode Builder
+After=zero.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/gabo
+ExecStart=/usr/bin/python3 -m zero.memory.episode_builder --daemon
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1 @@
+journalctl -fu zero-vision-service -u zero-vision-worker -u zero-audio -u zero-core

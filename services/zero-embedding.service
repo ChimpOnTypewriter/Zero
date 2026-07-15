@@ -1,0 +1,17 @@
+[Unit]
+Description=Zero Embedding Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/gabo/zero
+ExecStart=/home/gabo/zero/llama-server \
+-m /home/gabo/zero/models/embeddinggemma/embeddinggemma-300m-Q4_0.gguf \
+-t 1 \
+--embedding \
+--port 8082 
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

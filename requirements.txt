@@ -1,0 +1,32 @@
+# Zero targets Jetson Orin Nano / JetPack and requires Python 3.10+.
+# Keep JetPack's CUDA-aware packages installed outside pip; see the notes below.
+
+# Core services and clients
+numpy>=1.23,<2
+httpx>=0.24,<1
+websockets>=11,<16
+fastapi>=0.100,<1
+pydantic>=1.10,<3
+uvicorn>=0.23,<1
+
+# Audio, TTS, serial eyes, and terminal UI
+sounddevice>=0.4.6,<1
+piper-tts
+pyserial>=3.5,<4
+textual>=0.40
+
+# Utility/diagnostic code and tests
+numba>=0.58,<1
+pytest>=7
+
+# Required Jetson platform dependencies (intentionally not installed from PyPI):
+#   cv2       - install the JetPack/Ubuntu python3-opencv build so GStreamer and
+#               nvarguscamerasrc remain available.
+#   tensorrt  - install the Python bindings supplied by the matching JetPack.
+#   pycuda    - install the JetPack/Ubuntu Python package matching CUDA.
+#   torch     - install NVIDIA's Jetson wheel matching the JetPack release;
+#               the default Silero VAD path imports torch at runtime.
+#
+# Optional WebRTC AEC uses the vendored audio/webrtc extension. Rebuild it with
+# audio/webrtc/Makefile against webrtc-audio-processing when the checked-in .so
+# does not match the Jetson's Python ABI.

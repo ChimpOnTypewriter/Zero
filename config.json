@@ -1,0 +1,39 @@
+{
+  "installation": {
+    "project_root": ".",
+    "python": "python3",
+    "llama_server": "llama-server",
+    "whisper_server": "whisper-server"
+  },
+  "services": {
+    "gateway": {"host": "0.0.0.0", "port": 9000, "ws_url": "ws://localhost:9000"},
+    "llm": {"chat_url": "http://localhost:8081/v1/chat/completions", "port": 8081, "model": "local"},
+    "embedding": {"url": "http://localhost:8082/v1/embeddings", "port": 8082, "model": "local-embedding", "timeout_s": 30.0},
+    "asr": {"base_url": "http://localhost:8083", "port": 8083, "timeout_s": 60.0},
+    "vision": {"base_url": "http://localhost:9100", "host": "0.0.0.0", "port": 9100},
+    "memory": {"base_url": "http://localhost:9200", "host": "127.0.0.1", "port": 9200}
+  },
+  "models": {
+    "vlm": {"model": "models/minicpmv46/MiniCPM-V-4_6-Q8_0.gguf", "mmproj": "models/minicpmv46/mmproj-model-f16.gguf", "context_size": 8192},
+    "embedding": {"model": "models/embeddinggemma/embeddinggemma-300m-Q4_0.gguf"},
+    "asr": {"model": "models/whisper-gguf/ggml-base-q8_0.bin"},
+    "tts": {"model": "models/piper/en_US-danny-low.onnx", "config": null},
+    "vision": {"detector_engine": "models/retinaface/retinaface.engine", "detector_input": "input", "arcface_engine": "models/arcface/arcface.engine", "arcface_input": "input.1", "gaze_engine": "models/mobilegaze/mobilegaze.engine", "gaze_input": "input"},
+    "vad": {"repository": "snakers4/silero-vad"}
+  },
+  "paths": {
+    "events": "data/logs/events.jsonl", "episodes": "data/logs/episodes.jsonl",
+    "memory_db": "data/memory/memory.sqlite3", "memory_root": "data/memory",
+    "memory_candidates": "data/memory/memory_candidates.jsonl", "selected_memories": "data/memory/selected_memories.jsonl",
+    "deferred_memories": "data/memory/deferred_memories.jsonl", "discarded_memories": "data/memory/discarded_memories.jsonl",
+    "memory_decisions": "data/memory/memory_selection_decisions.jsonl", "sense_root": "data/senses",
+    "sense_db": "data/senses/index.sqlite3", "known_faces": "data/known_faces.json"
+  },
+  "hardware": {"eyes_serial_port": "/dev/ttyTHS1", "audio_device": "default", "camera_id": "cam0", "camera_sensor_id": 0},
+  "vision_transport": {"shared_frame_path": "/dev/shm/zero_vision_cam0", "enabled": true, "max_frame_age_s": 0.5, "commit_timeout_s": 0.25, "capture_width": 1280, "capture_height": 720, "display_width": 640, "display_height": 480, "capture_fps": 30, "target_fps": 10.0, "flip_method": 2, "jpeg_quality": 85, "ring_size": 32, "encoder_queue_size": 2, "emit_frame_events": false, "emit_every_n": 1},
+  "vision_inference": {"input_width": 640, "input_height": 640, "fps": 10.0, "confidence": 0.65, "nms": 0.4, "match_distance": 0.18, "max_missing_frames": 5, "min_hits_to_emit": 1, "iou_match_threshold": 0.2, "embedding_match_threshold": 0.35, "ghost_ttl_s": 30.0, "spatial_weight": 0.45, "iou_weight": 0.25, "embedding_weight": 0.3, "min_combined_score": 0.42, "recognition_threshold": 0.45, "recognition_interval_s": 1.0, "enroll_samples": 5, "enrollment_consistency": 0.7, "gaze_input_width": 448, "gaze_input_height": 448, "gaze_interval_s": 0.15, "gaze_yaw_threshold": 0.18, "gaze_pitch_threshold": 0.18, "save_face_crops": true, "save_unknown_faces": false},
+  "audio": {"input_sample_rate": 48000, "model_sample_rate": 16000, "channels": 2, "output_channels": 1, "frame_ms": 32, "queue_size": 64, "playback_gain": 1.0, "playback_queue_jobs": 16, "asr_queue_size": 4, "vad": "silero", "aec": "none", "energy_threshold": 0.012, "start_threshold": 0.5, "end_threshold": 0.3, "start_trigger_ms": 96, "end_silence_ms": 700, "min_speech_ms": 250, "max_utterance_ms": 15000, "pre_roll_ms": 500, "language": null, "prompt": null, "enable_sense_store": true, "sense_store_ttl_s": 600.0, "save_utterance_audio": true, "save_transcripts": true, "barge_in": {"enabled": false, "threshold": 0.82, "trigger_ms": 320, "cooldown_ms": 1000, "pre_roll_ms": 500, "min_rms": 0.003}},
+  "tts": {"speaker_id": null, "length_scale": null, "noise_scale": null, "noise_w": null, "sentence_silence": null, "queue_size": 8},
+  "memory": {"episode_builder": {"poll_s": 5.0, "max_gap_s": 12.0, "prelude_s": 6.0, "min_events": 1, "min_duration_s": 0.0, "min_salience": 0.0}, "consolidator": {"poll_s": 10.0, "min_salience": 0.0, "max_quote_chars": 220, "max_text_events": 4, "max_entities": 12}, "selector": {"poll_s": 15.0, "store_threshold": 0.58, "defer_threshold": 0.32, "salience_weight": 0.35, "speech_bonus": 0.2, "person_bonus": 0.15, "artifact_bonus": 0.1, "conversation_bonus": 0.1, "structured_memory_bonus": 0.1, "explicit_teaching_bonus": 0.45, "correction_bonus": 0.35, "error_penalty": 0.3, "debug_penalty": 0.25, "empty_summary_penalty": 0.4}, "encoding_interval_s": 300.0, "cleanup_interval_s": 3600.0, "deferred_artifact_ttl_s": 604800.0, "retrieval": {"top_k": 5, "bm25_limit": 100, "fallback_limit": 200}},
+  "launcher": {"services": ["zero-core", "zero-audio", "zero-tts", "zero-vision-service", "zero-vision-worker"], "shutdown_timeout_s": 10.0, "log_level": "INFO"}
+}

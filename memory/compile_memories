@@ -1,0 +1,3 @@
+python episode_builder.py
+python episode_consolidator.py
+python memory_selector.py

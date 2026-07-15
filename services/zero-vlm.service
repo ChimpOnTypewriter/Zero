@@ -1,0 +1,18 @@
+[Unit]
+Description=Zero VLM Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/gabo/zero
+ExecStart=/home/gabo/zero/llama-server \
+-m /home/gabo/zero/models/minicpmv46/MiniCPM-V-4_6-Q8_0.gguf \
+--mmproj /home/gabo/zero/models/minicpmv46/mmproj-model-f16.gguf \
+-c 8192 \
+-t 1 \
+--port 8081 
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

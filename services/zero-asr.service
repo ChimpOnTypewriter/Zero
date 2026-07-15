@@ -1,0 +1,18 @@
+[Unit]
+Description=Zero Audio Service
+After=sound.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/gabo/zero
+ExecStart=/home/gabo/zero/whisper-server \
+-t 1 \
+-p 1 \
+-m /home/gabo/zero/models/whisper-gguf/ggml-base-q8_0.bin \
+-fa \
+--port 8083
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=Zero Python Runtime
+After=network.target sound.target zero-vlm.service zero-embedding.service zero-asr.service
+Wants=sound.target
+Requires=zero-vlm.service zero-embedding.service zero-asr.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/gabo
+Environment=ZERO_CONFIG=/home/gabo/zero/config.json
+ExecStart=/usr/bin/python3 -m zero.launcher
+KillMode=control-group
+TimeoutStopSec=15
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
